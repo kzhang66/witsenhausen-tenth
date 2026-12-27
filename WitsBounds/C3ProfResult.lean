@@ -1,0 +1,18 @@
+module
+
+public import WitsBounds.C3ProfAllRuns
+public import WitsBounds.C3ProfAllVec
+public import WitsBounds.C3ProfAllGrid
+public import WitsBounds.C3AreaSkip
+
+@[expose] public section
+
+/- AI-assisted. Numeric hints are checked by the Lean kernel. -/
+namespace ContactsV3.Hats.Check
+noncomputable section
+set_option maxRecDepth 160000
+set_option maxHeartbeats 180000000
+theorem strict_k1 : (523036481898:ℝ)/10^13 < (Four.optimum (1/10)).toReal :=
+  assembly Fast.checkedRows certified encoded Fast.skip_before verified
+end
+end ContactsV3.Hats.Check
