@@ -1,5 +1,12 @@
 # A lower bound for Witsenhausen's counterexample at k = 1/10
 
+**This repository is a migration to Lean 4.36, made for registration in Palomar. It contains no new results.** The main
+Lean development is [assets/Lean](https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Lean), in Lean 4.19,
+which the paper links to. It already proves
+[the same bound](https://github.com/kzhang66/kzhang66.github.io/tree/master/assets/Lean/other-parameter-lower-bounds).
+The certificates here are smaller. The other migrated results are in
+[witsenhausen-palomar](https://github.com/kzhang66/witsenhausen-palomar).
+
 Author: Kaiqing Zhang. The proofs, the port and the certificate generators were made with AI assistance.
 
 For effort weight `k = 1/10` and standard deviation `σ = 5` the infimum of the cost over all admissible Borel
