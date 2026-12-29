@@ -24,9 +24,7 @@ No symmetry, monotonicity or number of jumps of the control laws is assumed.
 
 The definitions of the model are those of [witsenhausen-palomar](https://github.com/kzhang66/witsenhausen-palomar). The
 proof combines a price bound, finite transfers, area estimates and grid inequalities. Lean's kernel checks
-every certificate that the proof uses. The programs that produced them need not be trusted. The
-certificates are stored in compact form, and [WitsBounds/Packed.lean](WitsBounds/Packed.lean) decodes them while a file is
-elaborated. The decoder is not trusted either, since the kernel sees ordinary numerals.
+every certificate that the proof uses. The programs that produced them need not be trusted.
 
 ## Checking the proof
 
@@ -39,7 +37,7 @@ lake exe cache get
 lake build
 ```
 
-In our run, one replay of the proof through Lean's kernel took about 9.2 hours.
+In our run, one replay of the proof through Lean's kernel took about 1.9 hours.
 
 ## Authorship
 

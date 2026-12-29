@@ -20,6 +20,10 @@ theorem sidesOK_at {n q : ℕ} (h : sidesOK n q = true) : ∀ k, q ≤ k → k <
     rcases h1.eq_or_lt with h3|h3
     · exact h3 ▸ h'.1
     · exact ih h'.2 k h3 (by omega)
+def sideAt.raw (q : ℕ) : ℕ := Nat.land (Nat.shiftRight sideTab (Nat.mul 64 q)) 0xffffffffffffffff
+theorem sideAt.raw_eq : sideAt.raw = sideAt := by
+  funext q
+  exact Nat.and_two_pow_sub_one_eq_mod (Nat.shiftRight sideTab (Nat.mul 64 q)) 64
 #raw sidesOK stop sideTab
 theorem sides0 : sidesOK.raw 400 0 = true := by decide +kernel
 theorem sides1 : sidesOK.raw 400 400 = true := by decide +kernel

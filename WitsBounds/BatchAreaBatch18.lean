@@ -1,0 +1,28 @@
+module
+
+public import WitsBounds.C3FastArea
+public import WitsBounds.C3AreaRows
+public import WitsBounds.C3AreaSums
+
+@[expose] public section
+
+section
+
+
+/- AI-assisted. Each cut and penalty is checked against the original labels. -/
+namespace ContactsV3.Hats.Fast
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 32768
+def raw6000 : ℕ := 0xffffffffef7ee63af8b94c0bbf85c9ee000000000000006e9b929ad32b9c154600000000000000000000000000162010ffffffffef7ee63af8b94c0bbf85c9ee000000000000006dff61cd11f32a4a95000000000007fce200000000001569c5ffffffffef7ee63af8b94c0bbf85c9ee0000000000000062ebc11f5e28e3ca8100000000032515b800000000000a7a4affffffffef7ee63af8b94c0bbf85c9ee000000000000005ae04acdff470755220000000005b19798000000000006348affffffffef7ee63af8b94c0bbf85c9ee00000000000000413f1104e88538dbd70000000007e3fb000000000000034155ffffffffef7ee63af8b94c0bbf85c9ee000000000000001c5f5d82a9ff857c170000000009b443b80000000000011e75ffffffffef7ee63af8b94c0bbf85c9ee0000000000000003260b045d4fb3c937000000000aa231180000000000001a0affffffffef7ee63af8b94c0bbf85c9ee0000000000000000017aadf654072e55000000000aba95000000000000000000
+theorem checked6000 : Label.scan 8 raw6000 = true := by decide +kernel
+def aux6000 : ℕ := 0xbb8d71c000000000005b01fc23aee35c80000000008832861ae35bb8d82c00000000220ca186b8d6ee364e0000000002b8f3f8b200bb8da5800000000067b0f9a4c8aee36ed0000000000f7f4560440bb8dd200000000000f20887b722ee37660000000000009ec65dc4
+def row6000 := decode 8 raw6000 aux6000
+theorem quick6000 : rowQuick 6000 7 raw6000 aux6000 = true := by decide +kernel
+theorem schedule6000 : ready row6000 = true := (rowQuick_ok quick6000).1
+theorem fees6000 : scanFees sums 6000 8 raw6000 aux6000 = true := (rowQuick_ok quick6000).2
+theorem rowOK6000 : Valid 6000 row6000 := valid alignment checked6000 schedule6000 fees6000
+#print axioms rowOK6000
+#print axioms rowOK6000
+end ContactsV3.Hats.Fast
+
+end

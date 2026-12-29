@@ -42,5 +42,6 @@ theorem certified (d : ℕ) (h : 445 ≤ d) (hu : d < 1000) : Table d (knots d) 
   unfold knots
   rw [he]
   exact Bin.sound d h hu k hk
+#print axioms certified
 end
 end ContactsV3.Hats.Check
